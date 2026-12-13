@@ -1,0 +1,34 @@
+﻿Section,Item,Description,Output
+Core Simulation Features,Virtual Circuit Designer,"Drag-and-drop interface for placing Arduino, ESP32, sensors, motors, LCDs, and other components.",
+Core Simulation Features,Virtual Wiring,Connect components using virtual wires with color-coding and auto-routing.,
+Core Simulation Features,Live Simulation,"Start/Stop simulation to see real-time circuit behavior (LEDs blink, motors spin, sensors respond).",
+Core Simulation Features,AI Circuit Assistant,"AI analyzes the circuit, identifies wrong connections, and suggests fixes.",
+Core Simulation Features,Voltage & Current Checks,Verify logic levels (5V vs 3.3V) and current requirements before simulation.,
+Core Simulation Features,Code-to-Simulation,Upload Arduino .hex file or write code directly to see it run in the virtual environment.,
+Core Simulation Features,Component Library,"Pre-loaded library with Arduino UNO, Nano, Mega, ESP32, sensors, actuators, and displays.",
+Supported Simulation Modules,1. Digital Electronics,"LEDs, buttons, switches, 7-segment displays; Logic gates, counters, shift registers; PWM output and fading effects",
+Supported Simulation Modules,2. Analog Sensors,"Temperature (LM35, DHT11); Ultrasonic (HC-SR04); Light (LDR), Gas (MQ-2), Moisture; Analog-to-Digital Conversion (ADC) visualization",
+Supported Simulation Modules,3. Motor Control,DC motors with L298N motor driver; Servo motor angle control; Stepper motor sequencing,
+Supported Simulation Modules,4. Communication Protocols,"UART (Serial Monitor); I2C (LCD, OLED); SPI (SD card, RFID)",
+Supported Simulation Modules,5. Display & Output,"16x2 LCD, OLED, 7-segment; Buzzer, Relay, RGB LEDs",
+How It Works,Step 1,"User selects a project (e.g., ""Obstacle Avoiding Robot"")",Project overview and component list
+How It Works,Step 2,AI generates the circuit design (pin map + connections),Virtual circuit diagram
+How It Works,Step 3,"User opens the ""Virtual Lab"" tab",Drag-and-drop circuit board
+How It Works,Step 4,"User clicks ""Run Simulation""",Live circuit simulation
+How It Works,Step 5,"User interacts with virtual sensors (e.g., move ultrasonic slider)",Robot response in simulation
+How It Works,Step 6,"AI checks for errors (e.g., missing resistor)",Error report with fix suggestions
+How It Works,Step 7,User exports the validated circuit,Downloadable diagram and code
+Benefits,Cost Saving,Test circuits before buying hardware.,
+Benefits,Safety,No risk of burning components.,
+Benefits,Learning,See how current flows and signals propagate.,
+Benefits,Debugging,AI highlights wiring mistakes before assembly.,
+Benefits,Speed,Iterate designs quickly without physical prototyping.,
+Technical Implementation (Suggested),Circuit Canvas,HTML5 Canvas / SVG + Three.js,
+Technical Implementation (Suggested),Simulation Engine,JavaScript (custom logic for pin states),
+Technical Implementation (Suggested),AI Circuit Check,Gemini API / Groq for connection analysis,
+Technical Implementation (Suggested),Code Compilation,Arduino CLI to generate .hex files,
+Technical Implementation (Suggested),Component Library,JSON-based component definitions,
+Future Scope,,Integration with Wokwi (online simulator) for advanced simulation.,
+Future Scope,,Export circuit to Proteus or Fritzing format.,
+Future Scope,,Real-time collaboration (multiple users simulate together).,
+Future Scope,,AI-driven auto-correction of circuits.,

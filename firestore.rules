@@ -1,0 +1,1247 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default-Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedOwner(userId) {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && request.auth.uid == userId;
+    }
+
+    function isValidSectionId(sec) {
+      return sec is string && sec in [
+        'project-brief',
+        'system-architecture',
+        'components-bom',
+        'circuit-design',
+        'firmware',
+        'robotics-control',
+        'debugging',
+        'test-bringup',
+        'pcb-manufacturing'
+      ];
+    }
+
+    function isValidMemorySource(src) {
+      return src is string && (src == 'global' || isValidSectionId(src));
+    }
+
+    function isValidMemoryCategory(cat) {
+      return cat is string && cat in [
+        'preference',
+        'hardware-decision',
+        'pinout',
+        'constraint',
+        'lesson-learned'
+      ];
+    }
+
+    function isValidExperienceLevel(lvl) {
+      return lvl is string && lvl in ['Beginner', 'Intermediate', 'Advanced'];
+    }
+
+    function isValidArtifactKind(kind) {
+      return kind is string && kind in [
+        'architecture',
+        'pin-map',
+        'power-budget',
+        'bom',
+        'circuit',
+        'firmware',
+        'notes',
+        'kicad_pcb',
+        'kicad_sch'
+      ];
+    }
+
+    function isValidSnapshotTrigger(trigger) {
+      return trigger is string && trigger in [
+        'initial',
+        'context-edit',
+        'pin-create',
+        'pin-update',
+        'pin-delete',
+        'revert'
+      ];
+    }
+
+    function isValidCustomComponentCategory(cat) {
+      return cat is string && cat in [
+        'Microcontroller',
+        'Motor Driver',
+        'Sensor',
+        'Actuator',
+        'Display',
+        'Discrete / Passive',
+        'Power & Prototyping',
+        'Switching',
+        'Communication',
+        'Connector',
+        'IC / Logic'
+      ];
+    }
+
+    function isValidCustomVerificationSource(src) {
+      return src is string && src in ['user-confirmed', 'ai-lookup', 'manual-entry'];
+    }
+
+    function isValidCustomPinDirection(dir) {
+      return dir is string && dir in ['power', 'ground', 'input', 'output', 'bidirectional', 'bus'];
+    }
+
+    function isValidCustomComponentPin(pin) {
+      return pin is map
+        && pin.keys().hasAll(['pinName', 'pinFunction', 'voltage', 'direction'])
+        && pin.keys().hasOnly(['pinName', 'pinFunction', 'voltage', 'direction'])
+        && pin.pinName is string && pin.pinName.size() >= 1 && pin.pinName.size() <= 80
+        && pin.pinFunction is string && pin.pinFunction.size() <= 240
+        && pin.voltage is string && pin.voltage.size() <= 80
+        && isValidCustomPinDirection(pin.direction);
+    }
+
+    function isValidShortTextItem(v, maxLen) {
+      return v is string && v.size() >= 1 && v.size() <= maxLen;
+    }
+
+    function isValidOptionalId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]*$');
+    }
+
+    function isValidInventoryVerificationSource(src) {
+      return src is string && src in [
+        'verified-catalog',
+        'verified-saved-db',
+        'ai-lookup',
+        'user-confirmed',
+        'manual-entry',
+        'unverified-estimate'
+      ];
+    }
+
+    function isValidBomVerificationStatus(st) {
+      return st is string && st in [
+        'verified-catalog',
+        'verified-saved-db',
+        'ai-search-grounded',
+        'ai-knowledge-verify',
+        'user-confirmed',
+        'unverified-estimate'
+      ];
+    }
+
+    function isValidInventoryEventType(ev) {
+      return ev is string && ev in [
+        'scan',
+        'add',
+        'adjust',
+        'edit',
+        'remove',
+        'allocate',
+        'release',
+        'purchase',
+        'substitute'
+      ];
+    }
+
+    // --- Validation Blueprints ---
+    function isValidUserPrivateInfo(data, userId) {
+      return data.keys().hasAll([
+          'uid',
+          'email',
+          'displayName',
+          'photoUrl',
+          'activeProjectId',
+          'activeSectionId',
+          'defaultDifficulty',
+          'preferredBoards',
+          'preferredToolchain',
+          'primaryFocus',
+          'onboardingCompleted',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'uid',
+          'email',
+          'displayName',
+          'photoUrl',
+          'activeProjectId',
+          'activeSectionId',
+          'defaultDifficulty',
+          'preferredBoards',
+          'preferredToolchain',
+          'primaryFocus',
+          'onboardingCompleted',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.uid is string && data.uid == userId && isValidId(data.uid)
+        && data.email is string && data.email.size() <= 320
+        && data.displayName is string && data.displayName.size() <= 120
+        && data.photoUrl is string && data.photoUrl.size() <= 1024
+        && data.activeProjectId is string && data.activeProjectId.size() <= 128 && data.activeProjectId.matches('^[a-zA-Z0-9_\\-]*$')
+        && isValidSectionId(data.activeSectionId)
+        && isValidExperienceLevel(data.defaultDifficulty)
+        && data.preferredBoards is string && data.preferredBoards.size() <= 200
+        && data.preferredToolchain is string && data.preferredToolchain.size() <= 120
+        && data.primaryFocus is string && data.primaryFocus.size() <= 120
+        && data.onboardingCompleted is bool
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProject(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'name',
+          'goal',
+          'targetBoards',
+          'powerSourceAndRails',
+          'sensorsAndActuators',
+          'constraints',
+          'experienceLevel',
+          'toolchain',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'name',
+          'goal',
+          'targetBoards',
+          'powerSourceAndRails',
+          'sensorsAndActuators',
+          'constraints',
+          'experienceLevel',
+          'toolchain',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.goal is string && data.goal.size() >= 1 && data.goal.size() <= 2000
+        && data.targetBoards is string && data.targetBoards.size() <= 400
+        && data.powerSourceAndRails is string && data.powerSourceAndRails.size() <= 400
+        && data.sensorsAndActuators is string && data.sensorsAndActuators.size() <= 800
+        && data.constraints is string && data.constraints.size() <= 800
+        && isValidExperienceLevel(data.experienceLevel)
+        && data.toolchain is string && data.toolchain.size() <= 200
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMemory(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'category',
+          'title',
+          'content',
+          'confidence',
+          'sourceSection',
+          'useCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'category',
+          'title',
+          'content',
+          'confidence',
+          'sourceSection',
+          'useCount',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId.size() <= 128 && data.projectId.matches('^[a-zA-Z0-9_\\-]*$')
+        && isValidMemoryCategory(data.category)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 140
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 2000
+        && data.confidence is string && data.confidence in ['explicit', 'inferred']
+        && isValidMemorySource(data.sourceSection)
+        && data.useCount is int && data.useCount >= 0 && data.useCount <= 1000000
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidArtifact(data, userId, projectId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'title',
+          'sourceSection',
+          'kind',
+          'content',
+          'version',
+          'changeSummary',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'title',
+          'sourceSection',
+          'kind',
+          'content',
+          'version',
+          'changeSummary',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId == projectId && isValidId(data.projectId)
+        && data.title is string && data.title.size() >= 1 && data.title.size() <= 160
+        && isValidSectionId(data.sourceSection)
+        && isValidArtifactKind(data.kind)
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 32000
+        && data.version is int && data.version >= 1
+        && data.changeSummary is string && data.changeSummary.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSectionState(data, userId, projectId, sectionId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'sectionId',
+          'customPrompt',
+          'seenArtifactVersions',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'sectionId',
+          'customPrompt',
+          'seenArtifactVersions',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId == projectId && isValidId(data.projectId)
+        && data.sectionId is string && data.sectionId == sectionId && isValidSectionId(data.sectionId)
+        && data.customPrompt is string && data.customPrompt.size() <= 12000
+        && data.seenArtifactVersions is map && data.seenArtifactVersions.size() <= 100
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidMessage(data, userId, projectId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'sectionId',
+          'role',
+          'content',
+          'clientTimestamp',
+          'sequence',
+          'isError',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'sectionId',
+          'role',
+          'content',
+          'clientTimestamp',
+          'sequence',
+          'isError',
+          'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId == projectId && isValidId(data.projectId)
+        && isValidSectionId(data.sectionId)
+        && data.role is string && data.role in ['user', 'model']
+        && data.content is string && data.content.size() >= 1 && data.content.size() <= 64000
+        && data.clientTimestamp is string && data.clientTimestamp.size() <= 64
+        && data.sequence is int && data.sequence >= 0
+        && data.isError is bool
+        && data.createdAt is timestamp;
+    }
+
+    function isValidSnapshotContextMap(ctx) {
+      return ctx is map
+        && ctx.keys().hasAll([
+          'name',
+          'goal',
+          'targetBoards',
+          'powerSourceAndRails',
+          'sensorsAndActuators',
+          'constraints',
+          'experienceLevel',
+          'toolchain'
+        ])
+        && ctx.keys().hasOnly([
+          'name',
+          'goal',
+          'targetBoards',
+          'powerSourceAndRails',
+          'sensorsAndActuators',
+          'constraints',
+          'experienceLevel',
+          'toolchain'
+        ])
+        && ctx.name is string && ctx.name.size() >= 1 && ctx.name.size() <= 140
+        && ctx.goal is string && ctx.goal.size() >= 1 && ctx.goal.size() <= 2000
+        && ctx.targetBoards is string && ctx.targetBoards.size() <= 400
+        && ctx.powerSourceAndRails is string && ctx.powerSourceAndRails.size() <= 400
+        && ctx.sensorsAndActuators is string && ctx.sensorsAndActuators.size() <= 800
+        && ctx.constraints is string && ctx.constraints.size() <= 800
+        && isValidExperienceLevel(ctx.experienceLevel)
+        && ctx.toolchain is string && ctx.toolchain.size() <= 200;
+    }
+
+    function isValidSnapshotArtifactItem(item) {
+      return item is map
+        && item.keys().hasAll([
+          'id',
+          'title',
+          'sourceSection',
+          'kind',
+          'content',
+          'version',
+          'updatedAt'
+        ])
+        && item.keys().hasOnly([
+          'id',
+          'title',
+          'sourceSection',
+          'kind',
+          'content',
+          'version',
+          'updatedAt',
+          'changeSummary'
+        ])
+        && isValidId(item.id)
+        && item.title is string && item.title.size() >= 1 && item.title.size() <= 160
+        && isValidSectionId(item.sourceSection)
+        && isValidArtifactKind(item.kind)
+        && item.content is string && item.content.size() >= 1 && item.content.size() <= 32000
+        && item.version is int && item.version >= 1
+        && item.updatedAt is string && item.updatedAt.size() <= 64
+        && (!('changeSummary' in item) || (item.changeSummary is string && item.changeSummary.size() <= 500));
+    }
+
+    function isValidProjectSnapshot(data, userId, projectId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'label',
+          'trigger',
+          'context',
+          'pinnedArtifacts',
+          'clientTimestamp',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'label',
+          'trigger',
+          'context',
+          'pinnedArtifacts',
+          'clientTimestamp',
+          'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId == projectId && isValidId(data.projectId)
+        && data.label is string && data.label.size() >= 1 && data.label.size() <= 160
+        && isValidSnapshotTrigger(data.trigger)
+        && isValidSnapshotContextMap(data.context)
+        && data.pinnedArtifacts is list
+        && data.pinnedArtifacts.size() <= 40
+        && (data.pinnedArtifacts.size() == 0 || isValidSnapshotArtifactItem(data.pinnedArtifacts[0]))
+        && data.clientTimestamp is string && data.clientTimestamp.size() <= 64
+        && data.createdAt is timestamp;
+    }
+
+    function isValidCustomComponent(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'name',
+          'modelNumber',
+          'category',
+          'manufacturer',
+          'operatingVoltage',
+          'logicVoltage',
+          'currentRating',
+          'electricalSpecs',
+          'pins',
+          'datasheetUrl',
+          'compatibilityNotes',
+          'visibleMarkings',
+          'visuallySimilarVariants',
+          'requiredLibraries',
+          'externalPowerRequired',
+          'estimatedPricePkr',
+          'verificationSource',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'name',
+          'modelNumber',
+          'category',
+          'manufacturer',
+          'operatingVoltage',
+          'logicVoltage',
+          'currentRating',
+          'electricalSpecs',
+          'pins',
+          'datasheetUrl',
+          'compatibilityNotes',
+          'visibleMarkings',
+          'visuallySimilarVariants',
+          'requiredLibraries',
+          'externalPowerRequired',
+          'estimatedPricePkr',
+          'verificationSource',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.modelNumber is string && data.modelNumber.size() >= 1 && data.modelNumber.size() <= 120
+        && isValidCustomComponentCategory(data.category)
+        && data.manufacturer is string && data.manufacturer.size() <= 120
+        && data.operatingVoltage is string && data.operatingVoltage.size() <= 120
+        && data.logicVoltage is string && data.logicVoltage.size() <= 120
+        && data.currentRating is string && data.currentRating.size() <= 120
+        && data.electricalSpecs is string && data.electricalSpecs.size() <= 1000
+        && data.pins is list && data.pins.size() <= 40
+        && (data.pins.size() == 0 || isValidCustomComponentPin(data.pins[0]))
+        && data.datasheetUrl is string && data.datasheetUrl.size() <= 512
+        && data.compatibilityNotes is string && data.compatibilityNotes.size() <= 500
+        && data.visibleMarkings is list && data.visibleMarkings.size() <= 20
+        && data.visuallySimilarVariants is list && data.visuallySimilarVariants.size() <= 16
+        && data.requiredLibraries is list && data.requiredLibraries.size() <= 16
+        && data.externalPowerRequired is bool
+        && data.estimatedPricePkr is int && data.estimatedPricePkr >= 0 && data.estimatedPricePkr <= 1000000
+        && isValidCustomVerificationSource(data.verificationSource)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInventoryItem(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'componentKey',
+          'customComponentId',
+          'name',
+          'modelNumber',
+          'category',
+          'manufacturer',
+          'operatingVoltage',
+          'logicVoltage',
+          'currentRating',
+          'specifications',
+          'pins',
+          'pinNames',
+          'totalQuantity',
+          'estimatedPricePkr',
+          'compatibleAlternatives',
+          'datasheetUrl',
+          'visibleMarkings',
+          'verificationSource',
+          'virtualLabType',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'componentKey',
+          'customComponentId',
+          'name',
+          'modelNumber',
+          'category',
+          'manufacturer',
+          'operatingVoltage',
+          'logicVoltage',
+          'currentRating',
+          'specifications',
+          'pins',
+          'pinNames',
+          'totalQuantity',
+          'estimatedPricePkr',
+          'compatibleAlternatives',
+          'datasheetUrl',
+          'visibleMarkings',
+          'verificationSource',
+          'virtualLabType',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.componentKey is string && data.componentKey.size() >= 1 && data.componentKey.size() <= 120
+        && isValidOptionalId(data.customComponentId)
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.modelNumber is string && data.modelNumber.size() >= 1 && data.modelNumber.size() <= 120
+        && isValidCustomComponentCategory(data.category)
+        && data.manufacturer is string && data.manufacturer.size() <= 120
+        && data.operatingVoltage is string && data.operatingVoltage.size() <= 120
+        && data.logicVoltage is string && data.logicVoltage.size() <= 120
+        && data.currentRating is string && data.currentRating.size() <= 120
+        && data.specifications is string && data.specifications.size() <= 1000
+        && data.pins is list && data.pins.size() <= 40
+        && (data.pins.size() == 0 || isValidCustomComponentPin(data.pins[0]))
+        && data.pinNames is list && data.pinNames.size() <= 40
+        && (data.pinNames.size() == 0 || isValidShortTextItem(data.pinNames[0], 80))
+        && data.totalQuantity is int && data.totalQuantity >= 0 && data.totalQuantity <= 100000
+        && data.estimatedPricePkr is int && data.estimatedPricePkr >= 0 && data.estimatedPricePkr <= 10000000
+        && data.compatibleAlternatives is list && data.compatibleAlternatives.size() <= 12
+        && (data.compatibleAlternatives.size() == 0 || isValidShortTextItem(data.compatibleAlternatives[0], 140))
+        && data.datasheetUrl is string && data.datasheetUrl.size() <= 512
+        && data.visibleMarkings is list && data.visibleMarkings.size() <= 20
+        && (data.visibleMarkings.size() == 0 || isValidShortTextItem(data.visibleMarkings[0], 120))
+        && isValidInventoryVerificationSource(data.verificationSource)
+        && data.virtualLabType is string && data.virtualLabType.size() <= 80
+        && data.notes is string && data.notes.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidProjectBomItem(data, userId, projectId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'componentKey',
+          'name',
+          'modelNumber',
+          'category',
+          'requiredQuantity',
+          'specifications',
+          'voltageRating',
+          'currentRating',
+          'pinNames',
+          'estimatedPricePkr',
+          'compatibleAlternatives',
+          'datasheetUrl',
+          'virtualLabType',
+          'isEssential',
+          'verificationStatus',
+          'substitutedInventoryId',
+          'substitutedName',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'componentKey',
+          'name',
+          'modelNumber',
+          'category',
+          'requiredQuantity',
+          'specifications',
+          'voltageRating',
+          'currentRating',
+          'pinNames',
+          'estimatedPricePkr',
+          'compatibleAlternatives',
+          'datasheetUrl',
+          'virtualLabType',
+          'isEssential',
+          'verificationStatus',
+          'substitutedInventoryId',
+          'substitutedName',
+          'notes',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.projectId is string && data.projectId == projectId && isValidId(data.projectId)
+        && data.componentKey is string && data.componentKey.size() >= 1 && data.componentKey.size() <= 120
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 140
+        && data.modelNumber is string && data.modelNumber.size() >= 1 && data.modelNumber.size() <= 120
+        && isValidCustomComponentCategory(data.category)
+        && data.requiredQuantity is int && data.requiredQuantity >= 1 && data.requiredQuantity <= 100000
+        && data.specifications is string && data.specifications.size() <= 1000
+        && data.voltageRating is string && data.voltageRating.size() <= 120
+        && data.currentRating is string && data.currentRating.size() <= 120
+        && data.pinNames is list && data.pinNames.size() <= 40
+        && (data.pinNames.size() == 0 || isValidShortTextItem(data.pinNames[0], 80))
+        && data.estimatedPricePkr is int && data.estimatedPricePkr >= 0 && data.estimatedPricePkr <= 10000000
+        && data.compatibleAlternatives is list && data.compatibleAlternatives.size() <= 12
+        && (data.compatibleAlternatives.size() == 0 || isValidShortTextItem(data.compatibleAlternatives[0], 140))
+        && data.datasheetUrl is string && data.datasheetUrl.size() <= 512
+        && data.virtualLabType is string && data.virtualLabType.size() <= 80
+        && data.isEssential is bool
+        && isValidBomVerificationStatus(data.verificationStatus)
+        && isValidOptionalId(data.substitutedInventoryId)
+        && data.substitutedName is string && data.substitutedName.size() <= 140
+        && data.notes is string && data.notes.size() <= 500
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInventoryAllocation(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'projectId',
+          'inventoryItemId',
+          'bomItemId',
+          'componentName',
+          'quantityAllocated',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'projectId',
+          'inventoryItemId',
+          'bomItemId',
+          'componentName',
+          'quantityAllocated',
+          'status',
+          'createdAt',
+          'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && data.projectId is string && isValidId(data.projectId)
+        && data.inventoryItemId is string && isValidId(data.inventoryItemId)
+        && data.bomItemId is string && isValidId(data.bomItemId)
+        && data.componentName is string && data.componentName.size() >= 1 && data.componentName.size() <= 140
+        && data.quantityAllocated is int && data.quantityAllocated >= 0 && data.quantityAllocated <= 100000
+        && data.status is string && data.status in ['allocated', 'released']
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidInventoryEvent(data, userId) {
+      return data.keys().hasAll([
+          'ownerId',
+          'eventType',
+          'inventoryItemId',
+          'projectId',
+          'projectName',
+          'componentName',
+          'modelNumber',
+          'quantityDelta',
+          'unitPricePkr',
+          'totalCostPkr',
+          'supplier',
+          'note',
+          'createdAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId',
+          'eventType',
+          'inventoryItemId',
+          'projectId',
+          'projectName',
+          'componentName',
+          'modelNumber',
+          'quantityDelta',
+          'unitPricePkr',
+          'totalCostPkr',
+          'supplier',
+          'note',
+          'createdAt'
+        ])
+        && data.ownerId is string && data.ownerId == userId && isValidId(data.ownerId)
+        && isValidInventoryEventType(data.eventType)
+        && isValidOptionalId(data.inventoryItemId)
+        && isValidOptionalId(data.projectId)
+        && data.projectName is string && data.projectName.size() <= 140
+        && data.componentName is string && data.componentName.size() >= 1 && data.componentName.size() <= 140
+        && data.modelNumber is string && data.modelNumber.size() <= 120
+        && data.quantityDelta is int && data.quantityDelta >= -100000 && data.quantityDelta <= 100000
+        && data.unitPricePkr is int && data.unitPricePkr >= 0 && data.unitPricePkr <= 10000000
+        && data.totalCostPkr is int && data.totalCostPkr >= 0 && data.totalCostPkr <= 10000000
+        && data.supplier is string && data.supplier.size() <= 120
+        && data.note is string && data.note.size() <= 500
+        && data.createdAt is timestamp;
+    }
+
+    function ownsParentProject(userId, projectId) {
+      return exists(/databases/$(database)/documents/users/$(userId)/projects/$(projectId))
+        && get(/databases/$(database)/documents/users/$(userId)/projects/$(projectId)).data.ownerId == request.auth.uid;
+    }
+
+    function ownsParentProjectOrAfter(userId, projectId) {
+      return ownsParentProject(userId, projectId)
+        || (existsAfter(/databases/$(database)/documents/users/$(userId)/projects/$(projectId))
+          && getAfter(/databases/$(database)/documents/users/$(userId)/projects/$(projectId)).data.ownerId == request.auth.uid);
+    }
+
+    // --- Collection Rules ---
+    match /users/{userId}/private/info {
+      allow get: if isVerifiedOwner(userId) && isValidId(userId);
+      allow list: if false;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserPrivateInfo(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidUserPrivateInfo(incoming(), userId)
+        && incoming().uid == existing().uid
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['activeProjectId', 'activeSectionId', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'defaultDifficulty',
+            'preferredBoards',
+            'preferredToolchain',
+            'primaryFocus',
+            'onboardingCompleted',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly([
+            'email',
+            'displayName',
+            'photoUrl',
+            'activeProjectId',
+            'activeSectionId',
+            'defaultDifficulty',
+            'preferredBoards',
+            'preferredToolchain',
+            'primaryFocus',
+            'onboardingCompleted',
+            'updatedAt'
+          ])
+        );
+      allow delete: if isVerifiedOwner(userId) && isValidId(userId);
+    }
+
+    match /users/{userId}/memories/{memoryId} {
+      allow get: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(memoryId)
+        && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedOwner(userId)
+        && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(memoryId)
+        && isValidMemory(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (incoming().projectId == '' || ownsParentProjectOrAfter(userId, incoming().projectId));
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(memoryId)
+        && isValidMemory(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (incoming().projectId == '' || ownsParentProject(userId, incoming().projectId))
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'category', 'confidence', 'projectId', 'sourceSection', 'updatedAt'])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['useCount', 'updatedAt'])
+        );
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(memoryId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/projects/{projectId} {
+      allow get: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(projectId)
+        && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedOwner(userId)
+        && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(projectId)
+        && isValidProject(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(projectId)
+        && isValidProject(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'name',
+            'goal',
+            'targetBoards',
+            'powerSourceAndRails',
+            'sensorsAndActuators',
+            'constraints',
+            'experienceLevel',
+            'toolchain',
+            'updatedAt'
+          ])
+          || incoming().diff(existing()).affectedKeys().hasOnly(['updatedAt'])
+        );
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(projectId)
+        && existing().ownerId == request.auth.uid;
+
+      match /artifacts/{artifactId} {
+        allow get: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(artifactId)
+          && ownsParentProject(userId, projectId);
+        allow list: if isVerifiedOwner(userId)
+          && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(artifactId)
+          && isValidArtifact(incoming(), userId, projectId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && ownsParentProjectOrAfter(userId, projectId);
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(artifactId)
+          && isValidArtifact(incoming(), userId, projectId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && incoming().version == existing().version + 1
+          && incoming().diff(existing()).affectedKeys().hasOnly(['title', 'content', 'changeSummary', 'version', 'updatedAt'])
+          && ownsParentProject(userId, projectId);
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(artifactId)
+          && ownsParentProject(userId, projectId);
+      }
+
+      match /sections/{sectionId} {
+        allow get: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidSectionId(sectionId)
+          && ownsParentProject(userId, projectId);
+        allow list: if isVerifiedOwner(userId)
+          && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidSectionId(sectionId)
+          && isValidSectionState(incoming(), userId, projectId, sectionId)
+          && incoming().updatedAt == request.time
+          && ownsParentProjectOrAfter(userId, projectId);
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidSectionId(sectionId)
+          && isValidSectionState(incoming(), userId, projectId, sectionId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().sectionId == existing().sectionId
+          && incoming().updatedAt == request.time
+          && (
+            incoming().diff(existing()).affectedKeys().hasOnly(['customPrompt', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['seenArtifactVersions', 'updatedAt'])
+            || incoming().diff(existing()).affectedKeys().hasOnly(['customPrompt', 'seenArtifactVersions', 'updatedAt'])
+          )
+          && ownsParentProject(userId, projectId);
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidSectionId(sectionId)
+          && ownsParentProject(userId, projectId);
+      }
+
+      match /messages/{messageId} {
+        allow get: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(messageId)
+          && ownsParentProject(userId, projectId);
+        allow list: if isVerifiedOwner(userId)
+          && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(messageId)
+          && isValidMessage(incoming(), userId, projectId)
+          && incoming().createdAt == request.time
+          && ownsParentProjectOrAfter(userId, projectId);
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(messageId)
+          && isValidMessage(incoming(), userId, projectId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().sectionId == existing().sectionId
+          && incoming().role == existing().role
+          && incoming().createdAt == existing().createdAt
+          && incoming().diff(existing()).affectedKeys().hasOnly(['content', 'isError'])
+          && ownsParentProject(userId, projectId);
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(messageId)
+          && ownsParentProject(userId, projectId);
+      }
+
+      match /snapshots/{snapshotId} {
+        allow get: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(snapshotId)
+          && ownsParentProject(userId, projectId);
+        allow list: if isVerifiedOwner(userId)
+          && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(snapshotId)
+          && isValidProjectSnapshot(incoming(), userId, projectId)
+          && incoming().createdAt == request.time
+          && ownsParentProjectOrAfter(userId, projectId);
+        allow update: if false;
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(snapshotId)
+          && ownsParentProject(userId, projectId);
+      }
+
+      match /bomItems/{bomId} {
+        allow get: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(bomId)
+          && ownsParentProject(userId, projectId);
+        allow list: if isVerifiedOwner(userId)
+          && existing().ownerId == request.auth.uid;
+        allow create: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(bomId)
+          && isValidProjectBomItem(incoming(), userId, projectId)
+          && incoming().createdAt == request.time
+          && incoming().updatedAt == request.time
+          && ownsParentProjectOrAfter(userId, projectId);
+        allow update: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(bomId)
+          && isValidProjectBomItem(incoming(), userId, projectId)
+          && incoming().ownerId == existing().ownerId
+          && incoming().projectId == existing().projectId
+          && incoming().createdAt == existing().createdAt
+          && incoming().updatedAt == request.time
+          && ownsParentProject(userId, projectId)
+          && incoming().diff(existing()).affectedKeys().hasOnly([
+            'componentKey',
+            'name',
+            'modelNumber',
+            'category',
+            'requiredQuantity',
+            'specifications',
+            'voltageRating',
+            'currentRating',
+            'pinNames',
+            'estimatedPricePkr',
+            'compatibleAlternatives',
+            'datasheetUrl',
+            'virtualLabType',
+            'isEssential',
+            'verificationStatus',
+            'substitutedInventoryId',
+            'substitutedName',
+            'notes',
+            'updatedAt'
+          ]);
+        allow delete: if isVerifiedOwner(userId)
+          && isValidId(userId)
+          && isValidId(projectId)
+          && isValidId(bomId)
+          && ownsParentProject(userId, projectId);
+      }
+    }
+
+    match /users/{userId}/customComponents/{componentId} {
+      allow get: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(componentId)
+        && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedOwner(userId)
+        && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(componentId)
+        && isValidCustomComponent(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(componentId)
+        && isValidCustomComponent(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name',
+          'modelNumber',
+          'category',
+          'manufacturer',
+          'operatingVoltage',
+          'logicVoltage',
+          'currentRating',
+          'electricalSpecs',
+          'pins',
+          'datasheetUrl',
+          'compatibilityNotes',
+          'visibleMarkings',
+          'visuallySimilarVariants',
+          'requiredLibraries',
+          'externalPowerRequired',
+          'estimatedPricePkr',
+          'verificationSource',
+          'updatedAt'
+        ]);
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(componentId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/inventory/{inventoryId} {
+      allow get: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(inventoryId)
+        && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedOwner(userId)
+        && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(inventoryId)
+        && isValidInventoryItem(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(inventoryId)
+        && isValidInventoryItem(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'componentKey',
+          'customComponentId',
+          'name',
+          'modelNumber',
+          'category',
+          'manufacturer',
+          'operatingVoltage',
+          'logicVoltage',
+          'currentRating',
+          'specifications',
+          'pins',
+          'pinNames',
+          'totalQuantity',
+          'estimatedPricePkr',
+          'compatibleAlternatives',
+          'datasheetUrl',
+          'visibleMarkings',
+          'verificationSource',
+          'virtualLabType',
+          'notes',
+          'updatedAt'
+        ]);
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(inventoryId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/allocations/{allocationId} {
+      allow get: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(allocationId)
+        && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedOwner(userId)
+        && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(allocationId)
+        && isValidInventoryAllocation(incoming(), userId)
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && ownsParentProjectOrAfter(userId, incoming().projectId);
+      allow update: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(allocationId)
+        && isValidInventoryAllocation(incoming(), userId)
+        && incoming().ownerId == existing().ownerId
+        && incoming().projectId == existing().projectId
+        && incoming().inventoryItemId == existing().inventoryItemId
+        && incoming().bomItemId == existing().bomItemId
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && ownsParentProject(userId, incoming().projectId)
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'componentName',
+          'quantityAllocated',
+          'status',
+          'updatedAt'
+        ]);
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(allocationId)
+        && existing().ownerId == request.auth.uid;
+    }
+
+    match /users/{userId}/inventoryEvents/{eventId} {
+      allow get: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(eventId)
+        && existing().ownerId == request.auth.uid;
+      allow list: if isVerifiedOwner(userId)
+        && existing().ownerId == request.auth.uid;
+      allow create: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(eventId)
+        && isValidInventoryEvent(incoming(), userId)
+        && incoming().createdAt == request.time
+        && (incoming().projectId == '' || ownsParentProjectOrAfter(userId, incoming().projectId));
+      allow update: if false;
+      allow delete: if isVerifiedOwner(userId)
+        && isValidId(userId)
+        && isValidId(eventId)
+        && existing().ownerId == request.auth.uid;
+    }
+  }
+}

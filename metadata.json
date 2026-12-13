@@ -1,0 +1,8 @@
+{
+  "name": "Remix Remix RoboMentor.Ai — Embedded \u0026 Robotics Workspace",
+  "description": "Project-based embedded systems and robotics engineering workspace with specialist AI threads, live tscircuit schematics and PCBs, and Mermaid architecture diagrams.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

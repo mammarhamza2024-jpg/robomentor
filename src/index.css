@@ -1,0 +1,354 @@
+@import "tailwindcss";
+@import "highlight.js/styles/github-dark.css";
+
+@theme {
+  --font-display: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+
+  --color-canvas: #F7F8FA;
+  --color-surface: #FFFFFF;
+  --color-primary: #087EBA;
+  --color-secondary: #64748B;
+  --color-ink: #172033;
+  --color-muted: #8490A3;
+  --color-line: #E8ECF1;
+  --color-success: #16A36A;
+  --color-warning: #E5A12B;
+  --color-danger: #DC5555;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F7F8FA;
+    color: #172033;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: var(--font-display);
+    color: #172033;
+  }
+
+  .font-display {
+    font-family: var(--font-display);
+  }
+
+  code, pre, .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Clean Engineering Workspace Canvas */
+.robotics-grid-surface {
+  background-color: #F7F8FA;
+  background-image:
+    radial-gradient(circle at 20% 0%, rgba(8, 126, 186, 0.035), transparent 46%);
+}
+
+/* Clean Elevated Card & Tactile Interactive Controls */
+.surface-3d-card {
+  background-color: #FFFFFF;
+  border: 1px solid #E8ECF1;
+  box-shadow: 0 1px 2px rgba(23, 32, 51, 0.03);
+  transition:
+    border-color 150ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 160ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-3d-primary {
+  background-color: #087EBA;
+  color: #FFFFFF;
+  box-shadow: 0 1px 2px rgba(8, 126, 186, 0.18);
+  transition:
+    background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-3d-soft {
+  box-shadow: 0 1px 2px rgba(23, 32, 51, 0.03);
+  transition:
+    background-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 140ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 110ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Tactile press feedback for interactive controls */
+button:not(:disabled):not([data-no-press="true"]),
+[role="tab"]:not(:disabled):not([data-no-press="true"]) {
+  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+button:not(:disabled):not([data-no-press="true"]):active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .surface-3d-card:hover {
+    border-color: #CBD5E1;
+    box-shadow: 0 2px 8px -2px rgba(23, 32, 51, 0.07);
+  }
+
+  .btn-3d-primary:hover:not(:disabled) {
+    background-color: #076CA0;
+    box-shadow: 0 2px 6px -1px rgba(8, 126, 186, 0.28);
+  }
+
+  .btn-3d-soft:hover:not(:disabled) {
+    box-shadow: 0 2px 6px -2px rgba(23, 32, 51, 0.08);
+  }
+}
+
+/* 3D Perspective Workbench Stage */
+.perspective-stage {
+  perspective: 1200px;
+}
+
+.isometric-board-3d {
+  transform-style: preserve-3d;
+  transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 320ms cubic-bezier(0.22, 1, 0.36, 1);
+  box-shadow:
+    -10px 16px 0 #E2E8F0,
+    -12px 20px 0 #CBD5E1,
+    -20px 30px 30px -14px rgba(23, 32, 51, 0.22);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .surface-3d-card:hover,
+  button:not(:disabled):active,
+  .btn-3d-primary:active,
+  .btn-3d-soft:hover {
+    transform: none !important;
+  }
+  .surface-3d-card,
+  .btn-3d-primary,
+  .btn-3d-soft,
+  .isometric-board-3d {
+    transition: none !important;
+  }
+}
+
+/* Precision Custom Scrollbars */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(132, 144, 163, 0.38) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background-color: rgba(132, 144, 163, 0.34);
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+  transition: background-color 150ms ease;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(8, 126, 186, 0.6);
+}
+
+::-webkit-scrollbar-corner {
+  background: transparent;
+}
+
+.dark-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: rgba(8, 126, 186, 0.45) rgba(23, 32, 51, 0.6);
+}
+
+.dark-scrollbar::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-button {
+  display: none;
+  width: 0;
+  height: 0;
+}
+
+.dark-scrollbar::-webkit-scrollbar-track {
+  background: rgba(23, 32, 51, 0.65);
+  border-radius: 9999px;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb {
+  background-color: rgba(100, 116, 139, 0.72);
+  border-radius: 9999px;
+  border: 1.5px solid transparent;
+  background-clip: content-box;
+  transition: background-color 150ms ease;
+}
+
+.dark-scrollbar::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(8, 126, 186, 0.85);
+}
+
+/* Compact Prose / Markdown table & typography polish (13.5px body, 16-18px section heads) */
+.prose-engineering {
+  color: #172033;
+  font-size: 0.84375rem;
+  line-height: 1.55;
+}
+
+.prose-engineering h1,
+.prose-engineering h2,
+.prose-engineering h3,
+.prose-engineering h4 {
+  font-family: var(--font-display);
+  color: #172033;
+  font-weight: 600;
+  margin-top: 0.85rem;
+  margin-bottom: 0.35rem;
+  letter-spacing: -0.012em;
+}
+
+.prose-engineering h1:first-child,
+.prose-engineering h2:first-child,
+.prose-engineering h3:first-child {
+  margin-top: 0;
+}
+
+.prose-engineering h1 { font-size: 1.125rem; }
+.prose-engineering h2 { font-size: 1rem; border-bottom: 1px solid #E8ECF1; padding-bottom: 0.25rem; }
+.prose-engineering h3 { font-size: 0.875rem; color: #334155; }
+.prose-engineering h4 { font-size: 0.8125rem; color: #475569; }
+
+.prose-engineering p {
+  margin-top: 0.3rem;
+  margin-bottom: 0.5rem;
+  color: #273248;
+}
+
+.prose-engineering p:first-child {
+  margin-top: 0;
+}
+
+.prose-engineering p:last-child {
+  margin-bottom: 0;
+}
+
+.prose-engineering ul,
+.prose-engineering ol {
+  margin-top: 0.3rem;
+  margin-bottom: 0.5rem;
+  padding-left: 1.2rem;
+  color: #273248;
+}
+
+.prose-engineering ul { list-style-type: disc; }
+.prose-engineering ol { list-style-type: decimal; }
+
+.prose-engineering li {
+  margin-top: 0.15rem;
+  margin-bottom: 0.15rem;
+}
+
+.prose-engineering li > input[type="checkbox"] {
+  margin-right: 0.4rem;
+  accent-color: #087EBA;
+  width: 0.875rem;
+  height: 0.875rem;
+  vertical-align: -0.15em;
+}
+
+.prose-engineering ul.contains-task-list {
+  list-style-type: none;
+  padding-left: 0.15rem;
+}
+
+.prose-engineering code:not(pre code) {
+  font-family: var(--font-mono);
+  font-size: 0.83em;
+  background-color: #F7F8FA;
+  border: 1px solid #E8ECF1;
+  color: #172033;
+  padding: 0.06rem 0.28rem;
+  border-radius: 0.25rem;
+}
+
+.prose-engineering strong {
+  color: #172033;
+  font-weight: 600;
+}
+
+.prose-engineering blockquote {
+  border: 1px solid #E8ECF1;
+  background-color: #F7F8FA;
+  padding: 0.5rem 0.75rem;
+  border-radius: 0.375rem;
+  color: #475569;
+  margin: 0.5rem 0;
+}
+
+/* Custom print styles for formatted Full-Project PDF export */
+@page {
+  size: auto;
+  margin: 14mm 12mm;
+}
+
+@media print {
+  html,
+  body,
+  #root {
+    background: #ffffff !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  aside,
+  header,
+  footer,
+  main,
+  .no-print {
+    display: none !important;
+  }
+
+  .print-only {
+    display: block !important;
+    position: static !important;
+    width: 100% !important;
+    height: auto !important;
+    overflow: visible !important;
+  }
+
+  .print-section-break {
+    break-before: page;
+    page-break-before: always;
+  }
+
+  .print-avoid-break {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+
+  pre,
+  table,
+  svg {
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}

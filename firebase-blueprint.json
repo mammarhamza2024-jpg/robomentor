@@ -1,0 +1,1058 @@
+{
+  "entities": {
+    "UserPrivateInfo": {
+      "title": "UserPrivateInfo",
+      "description": "Private user account metadata and active workspace selection stored exclusively under the owner's private path.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the user."
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "maxLength": 320,
+          "description": "Verified email address from Google Sign-In."
+        },
+        "displayName": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "User display name."
+        },
+        "photoUrl": {
+          "type": "string",
+          "maxLength": 1024,
+          "description": "Profile avatar URL."
+        },
+        "activeProjectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Last selected project ID."
+        },
+        "activeSectionId": {
+          "type": "string",
+          "maxLength": 64,
+          "enum": [
+            "project-brief",
+            "system-architecture",
+            "components-bom",
+            "circuit-design",
+            "firmware",
+            "robotics-control",
+            "debugging",
+            "test-bringup",
+            "pcb-manufacturing"
+          ],
+          "description": "Last active engineering section."
+        },
+        "defaultDifficulty": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"],
+          "description": "Default engineering difficulty level for new projects and mentor guidance."
+        },
+        "preferredBoards": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Preferred target microcontroller or SBC hardware platforms."
+        },
+        "preferredToolchain": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Preferred firmware or EDA toolchain."
+        },
+        "primaryFocus": {
+          "type": "string",
+          "maxLength": 120,
+          "description": "Primary engineering domain or focus area."
+        },
+        "onboardingCompleted": {
+          "type": "boolean",
+          "description": "Whether the user completed initial preferences onboarding."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "uid",
+        "email",
+        "displayName",
+        "photoUrl",
+        "activeProjectId",
+        "activeSectionId",
+        "defaultDifficulty",
+        "preferredBoards",
+        "preferredToolchain",
+        "primaryFocus",
+        "onboardingCompleted",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "EngineeringProject": {
+      "title": "EngineeringProject",
+      "description": "An embedded or robotics hardware project containing shared Layer 2 project context.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID of the project owner."
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140,
+          "description": "Project name."
+        },
+        "goal": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000,
+          "description": "Project goal and intended behavior."
+        },
+        "targetBoards": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Target microcontroller or SBC boards."
+        },
+        "powerSourceAndRails": {
+          "type": "string",
+          "maxLength": 400,
+          "description": "Power source and voltage rails."
+        },
+        "sensorsAndActuators": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Sensors, actuators, and buses."
+        },
+        "constraints": {
+          "type": "string",
+          "maxLength": 800,
+          "description": "Budget, size, thermal, battery, and compliance constraints."
+        },
+        "experienceLevel": {
+          "type": "string",
+          "enum": ["Beginner", "Intermediate", "Advanced"],
+          "description": "Engineer experience level."
+        },
+        "toolchain": {
+          "type": "string",
+          "maxLength": 200,
+          "description": "Preferred firmware/EDA toolchain."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server creation timestamp."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server last-updated timestamp."
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "goal",
+        "targetBoards",
+        "powerSourceAndRails",
+        "sensorsAndActuators",
+        "constraints",
+        "experienceLevel",
+        "toolchain",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "PinnedArtifact": {
+      "title": "PinnedArtifact",
+      "description": "A versioned pinned engineering artifact shared across sections as Layer 2 source of truth.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "sourceSection": {
+          "type": "string",
+          "enum": [
+            "project-brief",
+            "system-architecture",
+            "components-bom",
+            "circuit-design",
+            "firmware",
+            "robotics-control",
+            "debugging",
+            "test-bringup",
+            "pcb-manufacturing"
+          ]
+        },
+        "kind": {
+          "type": "string",
+          "enum": ["architecture", "pin-map", "power-budget", "bom", "circuit", "firmware", "notes", "kicad_pcb", "kicad_sch"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32000
+        },
+        "version": {
+          "type": "integer"
+        },
+        "changeSummary": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "title", "sourceSection", "kind", "content", "version", "changeSummary", "createdAt", "updatedAt"]
+    },
+    "SectionState": {
+      "title": "SectionState",
+      "description": "Per-section custom Layer 3 prompt override and last-seen pinned artifact versions for stale detection.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sectionId": {
+          "type": "string",
+          "enum": [
+            "project-brief",
+            "system-architecture",
+            "components-bom",
+            "circuit-design",
+            "firmware",
+            "robotics-control",
+            "debugging",
+            "test-bringup",
+            "pcb-manufacturing"
+          ]
+        },
+        "customPrompt": {
+          "type": "string",
+          "maxLength": 12000
+        },
+        "seenArtifactVersions": {
+          "type": "object",
+          "description": "Map of artifactId to seen version number."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "sectionId", "customPrompt", "seenArtifactVersions", "updatedAt"]
+    },
+    "SectionMessage": {
+      "title": "SectionMessage",
+      "description": "Individual user or specialist model message inside a project section thread.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "sectionId": {
+          "type": "string",
+          "enum": [
+            "project-brief",
+            "system-architecture",
+            "components-bom",
+            "circuit-design",
+            "firmware",
+            "robotics-control",
+            "debugging",
+            "test-bringup",
+            "pcb-manufacturing"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": ["user", "model"]
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64000
+        },
+        "clientTimestamp": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "sequence": {
+          "type": "integer"
+        },
+        "isError": {
+          "type": "boolean"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "sectionId", "role", "content", "clientTimestamp", "sequence", "isError", "createdAt"]
+    },
+    "UserMemory": {
+      "title": "UserMemory",
+      "description": "Persistent engineering memory (user preferences, hardware decisions, pinout conventions, constraints, and debugging lessons) recalled across sessions.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$",
+          "description": "Optional project ID scope, or empty string for cross-project engineer preferences."
+        },
+        "category": {
+          "type": "string",
+          "enum": ["preference", "hardware-decision", "pinout", "constraint", "lesson-learned"]
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "content": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 2000
+        },
+        "confidence": {
+          "type": "string",
+          "enum": ["explicit", "inferred"]
+        },
+        "sourceSection": {
+          "type": "string",
+          "enum": [
+            "global",
+            "project-brief",
+            "system-architecture",
+            "components-bom",
+            "circuit-design",
+            "firmware",
+            "robotics-control",
+            "debugging",
+            "test-bringup",
+            "pcb-manufacturing"
+          ]
+        },
+        "useCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "category", "title", "content", "confidence", "sourceSection", "useCount", "createdAt", "updatedAt"]
+    },
+    "ProjectSnapshot": {
+      "title": "ProjectSnapshot",
+      "description": "Immutable snapshot of project configuration and pinned artifacts for version history and rollback.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 160
+        },
+        "trigger": {
+          "type": "string",
+          "enum": ["initial", "context-edit", "pin-create", "pin-update", "pin-delete", "revert"]
+        },
+        "context": {
+          "type": "object",
+          "description": "Captured ProjectContext map at snapshot creation time."
+        },
+        "pinnedArtifacts": {
+          "type": "array",
+          "description": "Bounded native list of PinnedArtifact maps captured at snapshot creation time."
+        },
+        "clientTimestamp": {
+          "type": "string",
+          "maxLength": 64
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["ownerId", "projectId", "label", "trigger", "context", "pinnedArtifacts", "clientTimestamp", "createdAt"]
+    },
+    "CustomComponent": {
+      "title": "CustomComponent",
+      "description": "User-confirmed universal electronic component specification saved from AI Vision scanner or datasheet lookup.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "modelNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Microcontroller",
+            "Motor Driver",
+            "Sensor",
+            "Actuator",
+            "Display",
+            "Discrete / Passive",
+            "Power & Prototyping",
+            "Switching",
+            "Communication",
+            "Connector",
+            "IC / Logic"
+          ]
+        },
+        "manufacturer": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "operatingVoltage": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "logicVoltage": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "currentRating": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "electricalSpecs": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "pins": {
+          "type": "array",
+          "description": "Verified component pinout entries (max 40)."
+        },
+        "datasheetUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "compatibilityNotes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "visibleMarkings": {
+          "type": "array",
+          "description": "OCR chip/PCB silkscreen markings (max 20)."
+        },
+        "visuallySimilarVariants": {
+          "type": "array",
+          "description": "Similar module variants (max 16)."
+        },
+        "requiredLibraries": {
+          "type": "array",
+          "description": "Recommended Arduino/firmware libraries (max 16)."
+        },
+        "externalPowerRequired": {
+          "type": "boolean"
+        },
+        "estimatedPricePkr": {
+          "type": "integer"
+        },
+        "verificationSource": {
+          "type": "string",
+          "enum": ["user-confirmed", "ai-lookup", "manual-entry"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "name",
+        "modelNumber",
+        "category",
+        "manufacturer",
+        "operatingVoltage",
+        "logicVoltage",
+        "currentRating",
+        "electricalSpecs",
+        "pins",
+        "datasheetUrl",
+        "compatibilityNotes",
+        "visibleMarkings",
+        "visuallySimilarVariants",
+        "requiredLibraries",
+        "externalPowerRequired",
+        "estimatedPricePkr",
+        "verificationSource",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InventoryItem": {
+      "title": "InventoryItem",
+      "description": "Persistent user-owned electronic component record with physical stock count and verified electrical specs.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "componentKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "customComponentId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "modelNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Microcontroller",
+            "Motor Driver",
+            "Sensor",
+            "Actuator",
+            "Display",
+            "Discrete / Passive",
+            "Power & Prototyping",
+            "Switching",
+            "Communication",
+            "Connector",
+            "IC / Logic"
+          ]
+        },
+        "manufacturer": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "operatingVoltage": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "logicVoltage": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "currentRating": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "specifications": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "pins": {
+          "type": "array",
+          "description": "Verified pin specifications (max 40)."
+        },
+        "pinNames": {
+          "type": "array",
+          "description": "Short pin names (max 40)."
+        },
+        "totalQuantity": {
+          "type": "integer"
+        },
+        "estimatedPricePkr": {
+          "type": "integer"
+        },
+        "compatibleAlternatives": {
+          "type": "array",
+          "description": "Compatible alternative component names (max 12)."
+        },
+        "datasheetUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "visibleMarkings": {
+          "type": "array",
+          "description": "OCR chip/PCB markings (max 20)."
+        },
+        "verificationSource": {
+          "type": "string",
+          "enum": [
+            "verified-catalog",
+            "verified-saved-db",
+            "ai-lookup",
+            "user-confirmed",
+            "manual-entry",
+            "unverified-estimate"
+          ]
+        },
+        "virtualLabType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "componentKey",
+        "customComponentId",
+        "name",
+        "modelNumber",
+        "category",
+        "manufacturer",
+        "operatingVoltage",
+        "logicVoltage",
+        "currentRating",
+        "specifications",
+        "pins",
+        "pinNames",
+        "totalQuantity",
+        "estimatedPricePkr",
+        "compatibleAlternatives",
+        "datasheetUrl",
+        "visibleMarkings",
+        "verificationSource",
+        "virtualLabType",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "ProjectBomItem": {
+      "title": "ProjectBomItem",
+      "description": "Required BOM entry scoped to an engineering project.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "componentKey": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "modelNumber": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "category": {
+          "type": "string",
+          "enum": [
+            "Microcontroller",
+            "Motor Driver",
+            "Sensor",
+            "Actuator",
+            "Display",
+            "Discrete / Passive",
+            "Power & Prototyping",
+            "Switching",
+            "Communication",
+            "Connector",
+            "IC / Logic"
+          ]
+        },
+        "requiredQuantity": {
+          "type": "integer"
+        },
+        "specifications": {
+          "type": "string",
+          "maxLength": 1000
+        },
+        "voltageRating": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "currentRating": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "pinNames": {
+          "type": "array"
+        },
+        "estimatedPricePkr": {
+          "type": "integer"
+        },
+        "compatibleAlternatives": {
+          "type": "array"
+        },
+        "datasheetUrl": {
+          "type": "string",
+          "maxLength": 512
+        },
+        "virtualLabType": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "isEssential": {
+          "type": "boolean"
+        },
+        "verificationStatus": {
+          "type": "string",
+          "enum": [
+            "verified-catalog",
+            "verified-saved-db",
+            "ai-search-grounded",
+            "ai-knowledge-verify",
+            "user-confirmed",
+            "unverified-estimate"
+          ]
+        },
+        "substitutedInventoryId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "substitutedName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "notes": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "componentKey",
+        "name",
+        "modelNumber",
+        "category",
+        "requiredQuantity",
+        "specifications",
+        "voltageRating",
+        "currentRating",
+        "pinNames",
+        "estimatedPricePkr",
+        "compatibleAlternatives",
+        "datasheetUrl",
+        "virtualLabType",
+        "isEssential",
+        "verificationStatus",
+        "substitutedInventoryId",
+        "substitutedName",
+        "notes",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InventoryAllocation": {
+      "title": "InventoryAllocation",
+      "description": "Reservation linking owned inventory stock to a project BOM item to prevent double-counting.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "projectId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "inventoryItemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "bomItemId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "componentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "quantityAllocated": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["allocated", "released"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "projectId",
+        "inventoryItemId",
+        "bomItemId",
+        "componentName",
+        "quantityAllocated",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "InventoryEvent": {
+      "title": "InventoryEvent",
+      "description": "Immutable audit history record for scans, stock adjustments, allocations, releases, substitutions, and purchases.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "eventType": {
+          "type": "string",
+          "enum": ["scan", "add", "adjust", "edit", "remove", "allocate", "release", "purchase", "substitute"]
+        },
+        "inventoryItemId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "projectId": {
+          "type": "string",
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]*$"
+        },
+        "projectName": {
+          "type": "string",
+          "maxLength": 140
+        },
+        "componentName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 140
+        },
+        "modelNumber": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "quantityDelta": {
+          "type": "integer"
+        },
+        "unitPricePkr": {
+          "type": "integer"
+        },
+        "totalCostPkr": {
+          "type": "integer"
+        },
+        "supplier": {
+          "type": "string",
+          "maxLength": 120
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 500
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "eventType",
+        "inventoryItemId",
+        "projectId",
+        "projectName",
+        "componentName",
+        "modelNumber",
+        "quantityDelta",
+        "unitPricePkr",
+        "totalCostPkr",
+        "supplier",
+        "note",
+        "createdAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/private/info": {
+      "schema": { "$ref": "#/entities/UserPrivateInfo" },
+      "description": "Isolated private user profile and workspace preferences strictly readable and writable only by the verified owner."
+    },
+    "/users/{userId}/memories/{memoryId}": {
+      "schema": { "$ref": "#/entities/UserMemory" },
+      "description": "Persistent cross-session engineering memories owned by the authenticated user."
+    },
+    "/users/{userId}/projects/{projectId}": {
+      "schema": { "$ref": "#/entities/EngineeringProject" },
+      "description": "Hardware engineering projects owned by the authenticated user."
+    },
+    "/users/{userId}/projects/{projectId}/artifacts/{artifactId}": {
+      "schema": { "$ref": "#/entities/PinnedArtifact" },
+      "description": "Versioned pinned artifacts scoped to a specific project."
+    },
+    "/users/{userId}/projects/{projectId}/sections/{sectionId}": {
+      "schema": { "$ref": "#/entities/SectionState" },
+      "description": "Per-section prompt overrides and stale-tracking version snapshots."
+    },
+    "/users/{userId}/projects/{projectId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/SectionMessage" },
+      "description": "Persisted section conversation messages scoped to a project."
+    },
+    "/users/{userId}/projects/{projectId}/snapshots/{snapshotId}": {
+      "schema": { "$ref": "#/entities/ProjectSnapshot" },
+      "description": "Immutable version history snapshots of project context and pinned artifacts."
+    },
+    "/users/{userId}/customComponents/{componentId}": {
+      "schema": { "$ref": "#/entities/CustomComponent" },
+      "description": "Persistent user-confirmed universal electronic components recognized or added via AI Vision."
+    },
+    "/users/{userId}/inventory/{inventoryId}": {
+      "schema": { "$ref": "#/entities/InventoryItem" },
+      "description": "User-owned physical electronic component inventory with quantities and verified specs."
+    },
+    "/users/{userId}/projects/{projectId}/bomItems/{bomId}": {
+      "schema": { "$ref": "#/entities/ProjectBomItem" },
+      "description": "Bill of Materials line items scoped to a user hardware project."
+    },
+    "/users/{userId}/allocations/{allocationId}": {
+      "schema": { "$ref": "#/entities/InventoryAllocation" },
+      "description": "Per-project stock reservations preventing double-counting across concurrent projects."
+    },
+    "/users/{userId}/inventoryEvents/{eventId}": {
+      "schema": { "$ref": "#/entities/InventoryEvent" },
+      "description": "Immutable audit log of component scans, stock changes, allocations, substitutions, and purchases."
+    }
+  }
+}

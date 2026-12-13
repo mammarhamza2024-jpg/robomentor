@@ -1,0 +1,401 @@
+﻿ID,Board,Project No,Category,Project Name
+1,Arduino,1,LED & Basic Electronics,LED Blinking Project
+2,Arduino,2,LED & Basic Electronics,Traffic Light Controller
+3,Arduino,3,LED & Basic Electronics,Automatic Street Light
+4,Arduino,4,LED & Basic Electronics,LED Chaser
+5,Arduino,5,LED & Basic Electronics,RGB LED Color Controller
+6,Arduino,6,LED & Basic Electronics,Police Light Simulator
+7,Arduino,7,LED & Basic Electronics,LED Brightness Controller
+8,Arduino,8,LED & Basic Electronics,Touch Sensor LED
+9,Arduino,9,LED & Basic Electronics,Sound Activated LED
+10,Arduino,10,LED & Basic Electronics,7-Segment Display Counter
+11,Arduino,11,Sensor-Based Projects,Ultrasonic Distance Meter
+12,Arduino,12,Sensor-Based Projects,Digital Temperature Monitor
+13,Arduino,13,Sensor-Based Projects,Humidity Monitoring System
+14,Arduino,14,Sensor-Based Projects,Rain Detection System
+15,Arduino,15,Sensor-Based Projects,Soil Moisture Detector
+16,Arduino,16,Sensor-Based Projects,Gas Leakage Detector
+17,Arduino,17,Sensor-Based Projects,Flame Detection Alarm
+18,Arduino,18,Sensor-Based Projects,Light Intensity Meter
+19,Arduino,19,Sensor-Based Projects,IR Obstacle Detector
+20,Arduino,20,Sensor-Based Projects,Water Level Indicator
+21,Arduino,21,Robotics Projects,Basic Obstacle Avoiding Robot
+22,Arduino,22,Robotics Projects,Bluetooth Controlled Robot
+23,Arduino,23,Robotics Projects,Wi-Fi Controlled Robot
+24,Arduino,24,Robotics Projects,IR Remote Controlled Robot
+25,Arduino,25,Robotics Projects,Line Following Robot
+26,Arduino,26,Robotics Projects,PID Line Following Robot
+27,Arduino,27,Robotics Projects,Four-Wheel Robot
+28,Arduino,28,Robotics Projects,Two-Wheel Self Balancing Robot
+29,Arduino,29,Robotics Projects,Gesture Controlled Robot
+30,Arduino,30,Robotics Projects,Voice Controlled Robot
+31,Arduino,31,Robotics Projects,Robotic Arm
+32,Arduino,32,Robotics Projects,Pick and Place Robot
+33,Arduino,33,Robotics Projects,Automatic Parking Robot
+34,Arduino,34,Robotics Projects,Maze Solving Robot
+35,Arduino,35,Robotics Projects,Smartphone Controlled Car
+36,Arduino,36,Home Automation,Bluetooth Home Automation
+37,Arduino,37,Home Automation,Wi-Fi Home Automation
+38,Arduino,38,Home Automation,Automatic Room Light
+39,Arduino,39,Home Automation,Smart Fan Controller
+40,Arduino,40,Home Automation,Automatic Door System
+41,Arduino,41,Home Automation,RFID Door Access System
+42,Arduino,42,Home Automation,Password Based Door Lock
+43,Arduino,43,Home Automation,Smart Dustbin
+44,Arduino,44,Home Automation,Automatic Curtain Controller
+45,Arduino,45,Home Automation,Room Temperature Controller
+46,Arduino,46,Display & Communication,Digital Clock
+47,Arduino,47,Display & Communication,Alarm Clock
+48,Arduino,48,Display & Communication,LCD Information Display
+49,Arduino,49,Display & Communication,OLED Weather Display
+50,Arduino,50,Display & Communication,Digital Stopwatch
+51,Arduino,51,Display & Communication,Digital Counter
+52,Arduino,52,Display & Communication,RFID Attendance System
+53,Arduino,53,Display & Communication,Wireless Sensor Monitoring
+54,Arduino,54,Display & Communication,Bluetooth Data Logger
+55,Arduino,55,Display & Communication,Arduino GPS Tracker
+56,Arduino,56,Security & Safety Monitoring,Motion Detection Alarm
+57,Arduino,57,Security & Safety Monitoring,Laser Tripwire Demonstration
+58,Arduino,58,Security & Safety Monitoring,RFID Security System
+59,Arduino,59,Security & Safety Monitoring,Smart Doorbell
+60,Arduino,60,Security & Safety Monitoring,Parking Security Alert
+61,Arduino,61,Security & Safety Monitoring,Window Opening Monitor
+62,Arduino,62,Security & Safety Monitoring,Smoke Detection Alert
+63,Arduino,63,Security & Safety Monitoring,Water Leakage Alarm
+64,Arduino,64,Security & Safety Monitoring,Emergency Alert Button
+65,Arduino,65,Security & Safety Monitoring,Smart Locker System
+66,Arduino,66,Agriculture & Environment,Automatic Plant Watering
+67,Arduino,67,Agriculture & Environment,Smart Irrigation System
+68,Arduino,68,Agriculture & Environment,Soil Temperature Monitor
+69,Arduino,69,Agriculture & Environment,Greenhouse Monitoring
+70,Arduino,70,Agriculture & Environment,Plant Health Monitoring
+71,Arduino,71,Agriculture & Environment,Automatic Water Tank Controller
+72,Arduino,72,Agriculture & Environment,Rainfall Monitoring Station
+73,Arduino,73,Agriculture & Environment,Weather Monitoring Station
+74,Arduino,74,Agriculture & Environment,Air Quality Monitor
+75,Arduino,75,Agriculture & Environment,Solar Panel Sun Tracker
+76,Arduino,76,Advanced Arduino Projects,PID Motor Speed Controller
+77,Arduino,77,Advanced Arduino Projects,Arduino CNC Plotter
+78,Arduino,78,Advanced Arduino Projects,Mini 3D Printer Controller Demonstration
+79,Arduino,79,Advanced Arduino Projects,Radar Detection Display
+80,Arduino,80,Advanced Arduino Projects,Automated Sorting Machine
+81,Arduino,81,Advanced Arduino Projects,Robotic Hand
+82,Arduino,82,Advanced Arduino Projects,Gesture Recognition System
+83,Arduino,83,Advanced Arduino Projects,Smart Energy Monitoring (low-voltage)
+84,Arduino,84,Advanced Arduino Projects,Multi-Sensor Data Logger
+85,Arduino,85,Advanced Arduino Projects,Automated Conveyor Belt
+86,Arduino,86,Advanced Arduino Projects,Voice Assistant with External Module
+87,Arduino,87,Advanced Arduino Projects,Smart Home Dashboard
+88,Arduino,88,Advanced Arduino Projects,GPS-Based Navigation Robot
+89,Arduino,89,Advanced Arduino Projects,Autonomous Delivery Robot Prototype
+90,Arduino,90,Advanced Arduino Projects,Multi-Robot Communication Demonstration
+91,Arduino,91,Creative & Fun Projects,Electronic Dice
+92,Arduino,92,Creative & Fun Projects,Digital Piano
+93,Arduino,93,Creative & Fun Projects,Arduino Simon Says Game
+94,Arduino,94,Creative & Fun Projects,Reaction Time Game
+95,Arduino,95,Creative & Fun Projects,Electronic Quiz Buzzer
+96,Arduino,96,Creative & Fun Projects,Password Guessing Game
+97,Arduino,97,Creative & Fun Projects,Mini Piano with LCD
+98,Arduino,98,Creative & Fun Projects,Automatic Pet Feeder
+99,Arduino,99,Creative & Fun Projects,Smart Aquarium Monitor
+100,Arduino,100,Creative & Fun Projects,Arduino Mini Weather Station
+101,ESP32,1,LED & Basic Electronics,ESP32 LED Blinking
+102,ESP32,2,LED & Basic Electronics,Wi-Fi Controlled LED
+103,ESP32,3,LED & Basic Electronics,Bluetooth LED Controller
+104,ESP32,4,LED & Basic Electronics,RGB LED Controller
+105,ESP32,5,LED & Basic Electronics,WS2812B LED Strip Controller
+106,ESP32,6,LED & Basic Electronics,Music Reactive LED
+107,ESP32,7,LED & Basic Electronics,Touch Sensor LED
+108,ESP32,8,LED & Basic Electronics,PWM LED Brightness Controller
+109,ESP32,9,LED & Basic Electronics,Multiple LED Animation
+110,ESP32,10,LED & Basic Electronics,OLED Display with ESP32
+111,ESP32,11,Sensors & Monitoring,ESP32 Temperature Monitor
+112,ESP32,12,Sensors & Monitoring,Humidity Monitoring System
+113,ESP32,13,Sensors & Monitoring,Ultrasonic Distance Meter
+114,ESP32,14,Sensors & Monitoring,Water Level Monitoring
+115,ESP32,15,Sensors & Monitoring,Soil Moisture Monitor
+116,ESP32,16,Sensors & Monitoring,Rain Detection System
+117,ESP32,17,Sensors & Monitoring,Gas Detection Monitor
+118,ESP32,18,Sensors & Monitoring,Air Quality Monitoring
+119,ESP32,19,Sensors & Monitoring,Light Intensity Monitor
+120,ESP32,20,Sensors & Monitoring,PIR Motion Detection System
+121,ESP32,21,Robotics & Robot Cars,ESP32 Obstacle Avoiding Robot
+122,ESP32,22,Robotics & Robot Cars,ESP32 Bluetooth Robot Car
+123,ESP32,23,Robotics & Robot Cars,Wi-Fi Controlled Robot
+124,ESP32,24,Robotics & Robot Cars,ESP32 Line Following Robot
+125,ESP32,25,Robotics & Robot Cars,PID Line Following Robot
+126,ESP32,26,Robotics & Robot Cars,ESP32 Gesture Controlled Robot
+127,ESP32,27,Robotics & Robot Cars,ESP32 Voice Controlled Robot
+128,ESP32,28,Robotics & Robot Cars,ESP32 Smart Robot Car
+129,ESP32,29,Robotics & Robot Cars,ESP32 Four-Wheel Robot
+130,ESP32,30,Robotics & Robot Cars,ESP32 Self-Balancing Robot
+131,ESP32,31,Robotics & Robot Cars,ESP32 Robotic Arm
+132,ESP32,32,Robotics & Robot Cars,ESP32 Pick and Place Robot
+133,ESP32,33,Robotics & Robot Cars,ESP32 Maze Solving Robot
+134,ESP32,34,Robotics & Robot Cars,ESP32 Camera Robot
+135,ESP32,35,Robotics & Robot Cars,ESP32 GPS Navigation Robot
+136,ESP32,36,Wi-Fi & IoT Projects,ESP32 Web Server
+137,ESP32,37,Wi-Fi & IoT Projects,ESP32 Home Automation
+138,ESP32,38,Wi-Fi & IoT Projects,ESP32 Smart Light Controller
+139,ESP32,39,Wi-Fi & IoT Projects,ESP32 Smart Fan Controller
+140,ESP32,40,Wi-Fi & IoT Projects,ESP32 Wi-Fi Weather Station
+141,ESP32,41,Wi-Fi & IoT Projects,ESP32 Mobile App Controller
+142,ESP32,42,Wi-Fi & IoT Projects,ESP32 MQTT Smart Home
+143,ESP32,43,Wi-Fi & IoT Projects,ESP32 Telegram Notification Bot
+144,ESP32,44,Wi-Fi & IoT Projects,ESP32 IoT Dashboard
+145,ESP32,45,Wi-Fi & IoT Projects,ESP32 Remote Sensor Monitoring
+146,ESP32,46,Wi-Fi & IoT Projects,ESP32 Smart Energy Monitor
+147,ESP32,47,Wi-Fi & IoT Projects,ESP32 Wi-Fi Data Logger
+148,ESP32,48,Wi-Fi & IoT Projects,ESP32 Cloud Data Monitoring
+149,ESP32,49,Wi-Fi & IoT Projects,ESP32 Smart Irrigation
+150,ESP32,50,Wi-Fi & IoT Projects,ESP32 Wi-Fi Doorbell
+151,ESP32,51,"OLED, LCD & Display Projects",ESP32 Digital Clock
+152,ESP32,52,"OLED, LCD & Display Projects",ESP32 Alarm Clock
+153,ESP32,53,"OLED, LCD & Display Projects",ESP32 OLED Animated Face
+154,ESP32,54,"OLED, LCD & Display Projects",ESP32 Weather Display
+155,ESP32,55,"OLED, LCD & Display Projects",ESP32 Stopwatch
+156,ESP32,56,"OLED, LCD & Display Projects",ESP32 Digital Thermometer
+157,ESP32,57,"OLED, LCD & Display Projects",ESP32 Multi-Sensor Dashboard
+158,ESP32,58,"OLED, LCD & Display Projects",ESP32 Touchscreen Interface
+159,ESP32,59,"OLED, LCD & Display Projects",ESP32 GPS Information Display
+160,ESP32,60,"OLED, LCD & Display Projects",ESP32 Robot Status Display
+161,ESP32,61,Bluetooth & Wireless Projects,ESP32 Bluetooth Chat
+162,ESP32,62,Bluetooth & Wireless Projects,ESP32 BLE Device Scanner
+163,ESP32,63,Bluetooth & Wireless Projects,ESP32 BLE Smart Controller
+164,ESP32,64,Bluetooth & Wireless Projects,ESP32 Wireless LED Control
+165,ESP32,65,Bluetooth & Wireless Projects,ESP32 Wireless Temperature Monitor
+166,ESP32,66,Bluetooth & Wireless Projects,ESP32 ESP-NOW Communication
+167,ESP32,67,Bluetooth & Wireless Projects,ESP32 Wireless Robot Control
+168,ESP32,68,Bluetooth & Wireless Projects,ESP32 Bluetooth Speaker Controller
+169,ESP32,69,Bluetooth & Wireless Projects,ESP32 Smartphone Sensor Dashboard
+170,ESP32,70,Bluetooth & Wireless Projects,ESP32 Wireless Data Transfer
+171,ESP32,71,Camera & Computer Vision,ESP32-CAM Live Video Stream
+172,ESP32,72,Camera & Computer Vision,ESP32-CAM Photo Capture
+173,ESP32,73,Camera & Computer Vision,ESP32-CAM Smart Door Viewer
+174,ESP32,74,Camera & Computer Vision,ESP32-CAM QR Code Reader
+175,ESP32,75,Camera & Computer Vision,ESP32-CAM Face Detection Demo
+176,ESP32,76,Camera & Computer Vision,ESP32-CAM Object Detection Demo
+177,ESP32,77,Camera & Computer Vision,ESP32-CAM Robot Car
+178,ESP32,78,Camera & Computer Vision,ESP32-CAM Remote Monitoring
+179,ESP32,79,Camera & Computer Vision,ESP32-CAM Image Capture System
+180,ESP32,80,Camera & Computer Vision,ESP32-CAM Smart Pet Monitor
+181,ESP32,81,AI & Voice Assistant Projects,ESP32 Voice Assistant
+182,ESP32,82,AI & Voice Assistant Projects,ESP32 AI Chatbot Interface
+183,ESP32,83,AI & Voice Assistant Projects,ESP32 Speech Recognition Controller
+184,ESP32,84,AI & Voice Assistant Projects,ESP32 Voice Controlled LEDs
+185,ESP32,85,AI & Voice Assistant Projects,ESP32 AI Robot Face
+186,ESP32,86,AI & Voice Assistant Projects,ESP32 Smart Voice Dashboard
+187,ESP32,87,AI & Voice Assistant Projects,ESP32 AI Weather Assistant
+188,ESP32,88,AI & Voice Assistant Projects,ESP32 Voice Activated Robot
+189,ESP32,89,AI & Voice Assistant Projects,ESP32 AI Sensor Monitoring
+190,ESP32,90,AI & Voice Assistant Projects,ESP32 Internet-Based AI Assistant
+191,ESP32,91,Advanced Automation & Creative Projects,ESP32 Automatic Plant Watering
+192,ESP32,92,Advanced Automation & Creative Projects,ESP32 Smart Aquarium Monitor
+193,ESP32,93,Advanced Automation & Creative Projects,ESP32 Automatic Pet Feeder
+194,ESP32,94,Advanced Automation & Creative Projects,ESP32 Smart Parking System
+195,ESP32,95,Advanced Automation & Creative Projects,ESP32 Solar Tracking System
+196,ESP32,96,Advanced Automation & Creative Projects,ESP32 CNC Plotter Controller
+197,ESP32,97,Advanced Automation & Creative Projects,ESP32 Automated Conveyor Belt
+198,ESP32,98,Advanced Automation & Creative Projects,ESP32 Smart Greenhouse
+199,ESP32,99,Advanced Automation & Creative Projects,ESP32 Multi-Robot Communication
+200,ESP32,100,Advanced Automation & Creative Projects,ESP32 Smart Robotics Assistant
+201,Raspberry Pi,1,Basic Python & GPIO Projects,LED Blinking System
+202,Raspberry Pi,2,Basic Python & GPIO Projects,Traffic Light Controller
+203,Raspberry Pi,3,Basic Python & GPIO Projects,Push Button LED Control
+204,Raspberry Pi,4,Basic Python & GPIO Projects,RGB LED Controller
+205,Raspberry Pi,5,Basic Python & GPIO Projects,Buzzer Alarm System
+206,Raspberry Pi,6,Basic Python & GPIO Projects,Motion Detection LED
+207,Raspberry Pi,7,Basic Python & GPIO Projects,PWM LED Brightness Control
+208,Raspberry Pi,8,Basic Python & GPIO Projects,Digital Counter with Display
+209,Raspberry Pi,9,Basic Python & GPIO Projects,Temperature Monitor
+210,Raspberry Pi,10,Basic Python & GPIO Projects,GPIO-Based Smart Switch
+211,Raspberry Pi,11,Sensors & Monitoring,Ultrasonic Distance Meter
+212,Raspberry Pi,12,Sensors & Monitoring,Digital Temperature Monitor
+213,Raspberry Pi,13,Sensors & Monitoring,Humidity Monitoring Station
+214,Raspberry Pi,14,Sensors & Monitoring,Soil Moisture Monitoring
+215,Raspberry Pi,15,Sensors & Monitoring,Rain Detection System
+216,Raspberry Pi,16,Sensors & Monitoring,Gas Sensor Monitoring
+217,Raspberry Pi,17,Sensors & Monitoring,Air Quality Monitor
+218,Raspberry Pi,18,Sensors & Monitoring,Water Level Monitoring
+219,Raspberry Pi,19,Sensors & Monitoring,PIR Motion Detector
+220,Raspberry Pi,20,Sensors & Monitoring,Light Intensity Monitor
+221,Raspberry Pi,21,Robotics Projects,Raspberry Pi Obstacle Avoiding Robot
+222,Raspberry Pi,22,Robotics Projects,Wi-Fi Controlled Robot Car
+223,Raspberry Pi,23,Robotics Projects,Bluetooth Controlled Robot
+224,Raspberry Pi,24,Robotics Projects,Line Following Robot
+225,Raspberry Pi,25,Robotics Projects,Camera-Based Robot Car
+226,Raspberry Pi,26,Robotics Projects,Voice Controlled Robot
+227,Raspberry Pi,27,Robotics Projects,Raspberry Pi Robotic Arm
+228,Raspberry Pi,28,Robotics Projects,Pick and Place Robot
+229,Raspberry Pi,29,Robotics Projects,Maze Solving Robot
+230,Raspberry Pi,30,Robotics Projects,Autonomous Navigation Robot
+231,Raspberry Pi,31,Robotics Projects,Smart Delivery Robot
+232,Raspberry Pi,32,Robotics Projects,Four-Wheel Rover
+233,Raspberry Pi,33,Robotics Projects,Gesture Controlled Robot
+234,Raspberry Pi,34,Robotics Projects,Object Tracking Robot
+235,Raspberry Pi,35,Robotics Projects,Raspberry Pi Humanoid Robot Prototype
+236,Raspberry Pi,36,AI & Computer Vision,Face Detection System
+237,Raspberry Pi,37,AI & Computer Vision,Object Recognition System
+238,Raspberry Pi,38,AI & Computer Vision,Face Recognition Attendance Demo
+239,Raspberry Pi,39,AI & Computer Vision,Color Detection Robot
+240,Raspberry Pi,40,AI & Computer Vision,Hand Gesture Recognition
+241,Raspberry Pi,41,AI & Computer Vision,Real-Time Object Tracking
+242,Raspberry Pi,42,AI & Computer Vision,AI Camera Monitoring
+243,Raspberry Pi,43,AI & Computer Vision,Number Plate Recognition Demo
+244,Raspberry Pi,44,AI & Computer Vision,People Counting System
+245,Raspberry Pi,45,AI & Computer Vision,Pose Detection System
+246,Raspberry Pi,46,AI & Computer Vision,Sign Language Recognition Demo
+247,Raspberry Pi,47,AI & Computer Vision,AI Voice Assistant
+248,Raspberry Pi,48,AI & Computer Vision,Offline Speech Recognition
+249,Raspberry Pi,49,AI & Computer Vision,AI Image Classification
+250,Raspberry Pi,50,AI & Computer Vision,Smart Vision Robot
+251,Raspberry Pi,51,IoT & Home Automation,Wi-Fi Home Automation
+252,Raspberry Pi,52,IoT & Home Automation,Smart Room Lighting
+253,Raspberry Pi,53,IoT & Home Automation,Smart Fan Controller
+254,Raspberry Pi,54,IoT & Home Automation,Smart Doorbell
+255,Raspberry Pi,55,IoT & Home Automation,Home Temperature Dashboard
+256,Raspberry Pi,56,IoT & Home Automation,IoT Water Tank Monitor
+257,Raspberry Pi,57,IoT & Home Automation,Smart Irrigation System
+258,Raspberry Pi,58,IoT & Home Automation,Remote Sensor Dashboard
+259,Raspberry Pi,59,IoT & Home Automation,MQTT Home Automation
+260,Raspberry Pi,60,IoT & Home Automation,Raspberry Pi Web Server
+261,Raspberry Pi,61,Camera & Multimedia,Raspberry Pi Security Camera
+262,Raspberry Pi,62,Camera & Multimedia,Time-Lapse Photography
+263,Raspberry Pi,63,Camera & Multimedia,Wildlife Monitoring Camera
+264,Raspberry Pi,64,Camera & Multimedia,Live Video Streaming
+265,Raspberry Pi,65,Camera & Multimedia,Motion Activated Camera
+266,Raspberry Pi,66,Camera & Multimedia,Smart Door Viewer
+267,Raspberry Pi,67,Camera & Multimedia,QR Code Scanner
+268,Raspberry Pi,68,Camera & Multimedia,Barcode Scanner
+269,Raspberry Pi,69,Camera & Multimedia,Raspberry Pi Photo Booth
+270,Raspberry Pi,70,Camera & Multimedia,Remote Camera Monitoring
+271,Raspberry Pi,71,Networking & Server Projects,Personal Web Server
+272,Raspberry Pi,72,Networking & Server Projects,Network Monitoring Dashboard
+273,Raspberry Pi,73,Networking & Server Projects,Local File Server
+274,Raspberry Pi,74,Networking & Server Projects,Personal Cloud Storage
+275,Raspberry Pi,75,Networking & Server Projects,Network Printer Server
+276,Raspberry Pi,76,Networking & Server Projects,Home Automation Server
+277,Raspberry Pi,77,Networking & Server Projects,IoT MQTT Broker
+278,Raspberry Pi,78,Networking & Server Projects,Local Database Server
+279,Raspberry Pi,79,Networking & Server Projects,Website Hosting Server
+280,Raspberry Pi,80,Networking & Server Projects,Raspberry Pi VPN Server
+281,Raspberry Pi,81,Advanced AI & Robotics,AI Chatbot
+282,Raspberry Pi,82,Advanced AI & Robotics,AI Personal Assistant
+283,Raspberry Pi,83,Advanced AI & Robotics,Autonomous Rover
+284,Raspberry Pi,84,Advanced AI & Robotics,AI Object Following Robot
+285,Raspberry Pi,85,Advanced AI & Robotics,Voice Interactive Robot
+286,Raspberry Pi,86,Advanced AI & Robotics,Smart Warehouse Robot Prototype
+287,Raspberry Pi,87,Advanced AI & Robotics,AI Waste Sorting Demonstration
+288,Raspberry Pi,88,Advanced AI & Robotics,Indoor Mapping Robot
+289,Raspberry Pi,89,Advanced AI & Robotics,Multi-Sensor Autonomous Robot
+290,Raspberry Pi,90,Advanced AI & Robotics,ROS 2 Robotics Project
+291,Raspberry Pi,91,Creative & Educational Projects,Retro Gaming Console
+292,Raspberry Pi,92,Creative & Educational Projects,Digital Smart Mirror
+293,Raspberry Pi,93,Creative & Educational Projects,Internet Radio
+294,Raspberry Pi,94,Creative & Educational Projects,Smart Weather Station
+295,Raspberry Pi,95,Creative & Educational Projects,Electronic Notice Board
+296,Raspberry Pi,96,Creative & Educational Projects,Digital Information Kiosk
+297,Raspberry Pi,97,Creative & Educational Projects,Smart Aquarium Monitor
+298,Raspberry Pi,98,Creative & Educational Projects,Automatic Pet Feeder
+299,Raspberry Pi,99,Creative & Educational Projects,Mini Robotics Learning Station
+300,Raspberry Pi,100,Creative & Educational Projects,Raspberry Pi AI Robotics Assistant
+301,ESP32-CAM,1,Camera & Photography,ESP32-CAM Photo Capture
+302,ESP32-CAM,2,Camera & Photography,Wi-Fi Live Video Streaming
+303,ESP32-CAM,3,Camera & Photography,Automatic Photo Capture
+304,ESP32-CAM,4,Camera & Photography,Time-Lapse Camera
+305,ESP32-CAM,5,Camera & Photography,Remote Camera Controller
+306,ESP32-CAM,6,Camera & Photography,Motion Activated Photography
+307,ESP32-CAM,7,Camera & Photography,Web-Based Camera Viewer
+308,ESP32-CAM,8,Camera & Photography,Night Vision Camera (with suitable IR hardware)
+309,ESP32-CAM,9,Camera & Photography,Interval Photography System
+310,ESP32-CAM,10,Camera & Photography,Wireless Monitoring Camera
+311,ESP32-CAM,11,Security & Monitoring,Motion Detection Camera
+312,ESP32-CAM,12,Security & Monitoring,Smart Door Viewer
+313,ESP32-CAM,13,Security & Monitoring,Visitor Photo Capture System
+314,ESP32-CAM,14,Security & Monitoring,Smart Doorbell Camera
+315,ESP32-CAM,15,Security & Monitoring,Remote Property Monitoring
+316,ESP32-CAM,16,Security & Monitoring,Package Arrival Camera
+317,ESP32-CAM,17,Security & Monitoring,Garage Monitoring Camera
+318,ESP32-CAM,18,Security & Monitoring,Window Activity Monitor
+319,ESP32-CAM,19,Security & Monitoring,Workshop Monitoring Camera
+320,ESP32-CAM,20,Security & Monitoring,Wi-Fi Camera Notification System
+321,ESP32-CAM,21,Face & Image Recognition,Face Detection System
+322,ESP32-CAM,22,Face & Image Recognition,Face Recognition Demonstration
+323,ESP32-CAM,23,Face & Image Recognition,Face-Based Attendance Demo
+324,ESP32-CAM,24,Face & Image Recognition,Face Counting System
+325,ESP32-CAM,25,Face & Image Recognition,Smile Detection Demo
+326,ESP32-CAM,26,Face & Image Recognition,Eye Detection Demonstration
+327,ESP32-CAM,27,Face & Image Recognition,Color Recognition System
+328,ESP32-CAM,28,Face & Image Recognition,QR Code Scanner
+329,ESP32-CAM,29,Face & Image Recognition,Barcode Scanner
+330,ESP32-CAM,30,Face & Image Recognition,Shape Recognition System
+331,ESP32-CAM,31,Face & Image Recognition,Object Detection Demonstration
+332,ESP32-CAM,32,Face & Image Recognition,Image Classification Demo
+333,ESP32-CAM,33,Face & Image Recognition,Visual Object Counter
+334,ESP32-CAM,34,Face & Image Recognition,Image-Based Sorting Demo
+335,ESP32-CAM,35,Face & Image Recognition,Camera-Based Smart Door Prototype
+336,ESP32-CAM,36,Robotics & Robot Vision,ESP32-CAM Wi-Fi Robot Car
+337,ESP32-CAM,37,Robotics & Robot Vision,Live Video Robot Controller
+338,ESP32-CAM,38,Robotics & Robot Vision,Camera-Based Obstacle Detection Demo
+339,ESP32-CAM,39,Robotics & Robot Vision,Color Following Robot
+340,ESP32-CAM,40,Robotics & Robot Vision,Object Tracking Robot
+341,ESP32-CAM,41,Robotics & Robot Vision,Remote Surveillance Rover
+342,ESP32-CAM,42,Robotics & Robot Vision,Camera-Controlled Robotic Arm
+343,ESP32-CAM,43,Robotics & Robot Vision,Vision-Based Line Following Demo
+344,ESP32-CAM,44,Robotics & Robot Vision,QR Code Guided Robot
+345,ESP32-CAM,45,Robotics & Robot Vision,Camera-Based Parking Robot
+346,ESP32-CAM,46,Robotics & Robot Vision,Smart Delivery Robot Prototype
+347,ESP32-CAM,47,Robotics & Robot Vision,Wireless Camera Rover
+348,ESP32-CAM,48,Robotics & Robot Vision,Gesture Recognition Robot
+349,ESP32-CAM,49,Robotics & Robot Vision,Visual Target Tracking Robot
+350,ESP32-CAM,50,Robotics & Robot Vision,ESP32-CAM Smart Robot
+351,ESP32-CAM,51,IoT & Smart Home,Smart Home Camera
+352,ESP32-CAM,52,IoT & Smart Home,Wi-Fi Door Monitoring
+353,ESP32-CAM,53,IoT & Smart Home,Smart Room Monitoring
+354,ESP32-CAM,54,IoT & Smart Home,Camera-Based Visitor Counter
+355,ESP32-CAM,55,IoT & Smart Home,Remote Pet Monitoring
+356,ESP32-CAM,56,IoT & Smart Home,Smart Garden Camera
+357,ESP32-CAM,57,IoT & Smart Home,Plant Growth Monitoring Camera
+358,ESP32-CAM,58,IoT & Smart Home,Smart Aquarium Camera
+359,ESP32-CAM,59,IoT & Smart Home,Remote Workshop Camera
+360,ESP32-CAM,60,IoT & Smart Home,IoT Camera Dashboard
+361,ESP32-CAM,61,Agriculture & Environment,Plant Growth Time-Lapse
+362,ESP32-CAM,62,Agriculture & Environment,Garden Monitoring Camera
+363,ESP32-CAM,63,Agriculture & Environment,Bird Watching Camera
+364,ESP32-CAM,64,Agriculture & Environment,Wildlife Observation Camera
+365,ESP32-CAM,65,Agriculture & Environment,Smart Greenhouse Camera
+366,ESP32-CAM,66,Agriculture & Environment,Fruit Color Detection Demo
+367,ESP32-CAM,67,Agriculture & Environment,Plant Image Capture System
+368,ESP32-CAM,68,Agriculture & Environment,Weather Observation Camera
+369,ESP32-CAM,69,Agriculture & Environment,Solar Panel Visual Monitoring
+370,ESP32-CAM,70,Agriculture & Environment,Water Surface Monitoring Camera
+371,ESP32-CAM,71,Wireless & Communication,ESP32-CAM Web Server
+372,ESP32-CAM,72,Wireless & Communication,Mobile Camera Viewer
+373,ESP32-CAM,73,Wireless & Communication,Camera Image Upload to Server
+374,ESP32-CAM,74,Wireless & Communication,Wireless Photo Transfer
+375,ESP32-CAM,75,Wireless & Communication,Camera FTP Upload
+376,ESP32-CAM,76,Wireless & Communication,ESP32-CAM Telegram Photo Bot
+377,ESP32-CAM,77,Wireless & Communication,Local Network Camera
+378,ESP32-CAM,78,Wireless & Communication,Multiple Camera Dashboard
+379,ESP32-CAM,79,Wireless & Communication,Remote Image Storage
+380,ESP32-CAM,80,Wireless & Communication,Camera Notification System
+381,ESP32-CAM,81,Advanced Computer Vision,People Detection Demonstration
+382,ESP32-CAM,82,Advanced Computer Vision,Vehicle Detection Demonstration
+383,ESP32-CAM,83,Advanced Computer Vision,Traffic Counting Prototype
+384,ESP32-CAM,84,Advanced Computer Vision,Parking Space Detection Demo
+385,ESP32-CAM,85,Advanced Computer Vision,Hand Gesture Recognition
+386,ESP32-CAM,86,Advanced Computer Vision,Object Movement Analysis
+387,ESP32-CAM,87,Advanced Computer Vision,Visual Inspection System
+388,ESP32-CAM,88,Advanced Computer Vision,Defect Detection Prototype
+389,ESP32-CAM,89,Advanced Computer Vision,Smart Waste Classification Prototype
+390,ESP32-CAM,90,Advanced Computer Vision,AI Vision Assistant
+391,ESP32-CAM,91,Creative & Educational,ESP32-CAM Digital Photo Frame
+392,ESP32-CAM,92,Creative & Educational,Mini Photo Booth
+393,ESP32-CAM,93,Creative & Educational,Smart Classroom Camera Demo
+394,ESP32-CAM,94,Creative & Educational,Camera-Based Quiz System
+395,ESP32-CAM,95,Creative & Educational,Visual Recognition Learning Kit
+396,ESP32-CAM,96,Creative & Educational,Automatic Plant Photography
+397,ESP32-CAM,97,Creative & Educational,Smart Pet Feeder Camera
+398,ESP32-CAM,98,Creative & Educational,Mini Robot Vision System
+399,ESP32-CAM,99,Creative & Educational,ESP32-CAM AI Learning Station
+400,ESP32-CAM,100,Creative & Educational,ESP32-CAM Robotics Assistant
